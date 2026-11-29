@@ -28,6 +28,7 @@ defmodule HelloLiveView.MixProject do
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
       deps: deps(),
+      listeners: [Phoenix.CodeReloader],
       releases: [{@app, release()}]
     ]
   end
