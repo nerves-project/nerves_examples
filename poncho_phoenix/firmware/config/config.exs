@@ -24,9 +24,6 @@ config :nerves, source_date_epoch: "1591379755"
 
 config :logger, :default_handler, false
 
-config :ui,
-  ecto_repos: [Ui.Repo]
-
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 

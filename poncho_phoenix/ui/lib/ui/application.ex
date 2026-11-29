@@ -9,8 +9,6 @@ defmodule Ui.Application do
   def start(_type, _args) do
     children = [
       UiWeb.Telemetry,
-      Ui.Repo,
-      {DNSCluster, query: Application.get_env(:ui, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Ui.PubSub},
       # Start a worker by calling: Ui.Worker.start_link(arg)
       # {Ui.Worker, arg},

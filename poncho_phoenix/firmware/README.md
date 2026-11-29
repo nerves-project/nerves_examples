@@ -1,6 +1,7 @@
 # Firmware
 
-**TODO: Add description**
+The Nerves firmware for the poncho project. It includes the `ui` Phoenix app
+as a path dependency and configures it to run on the device.
 
 ## Targets
 
