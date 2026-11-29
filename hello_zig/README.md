@@ -66,9 +66,9 @@ tracker](https://github.com/ityonemo/zigler/issues).
 
 ## Learn More
 
-- Official docs: https://hexdocs.pm/nerves/getting-started.html
+- Official docs: https://nerves.hexdocs.pm/getting-started.html
 - Official website: https://nerves-project.org/
 - Source: https://github.com/nerves-project/nerves
 
 - Zig language docs: https://ziglang.org/
-- Zigler docs: https://hexdocs.pm/zigler
+- Zigler docs: https://zigler.hexdocs.pm

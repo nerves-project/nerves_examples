@@ -19,7 +19,7 @@
 +C multi_time_warp
 
 ## Load code at system startup
-## See http://erlang.org/doc/system_principles/system_principles.html#code-loading-strategy
+## See https://www.erlang.org/doc/system/system_principles.html#code-loading-strategy
 
 # NOTE: LFE doesn't like embedded mode. If you enable, you'll get this:
 #
@@ -31,13 +31,13 @@
 
 #-mode embedded
 ## Disable scheduler busy wait to reduce idle CPU usage and avoid delaying
-## other OS processes. See http://erlang.org/doc/man/erl.html#+sbwt
+## other OS processes. See https://www.erlang.org/doc/apps/erts/erl_cmd.html#+sbwt
 +sbwt none
 +sbwtdcpu none
 +sbwtdio none
 
 ## Save the shell history between reboots
-## See http://erlang.org/doc/man/kernel_app.html for additional options
+## See https://www.erlang.org/doc/apps/kernel/kernel_app for additional options
 -kernel shell_history enabled
 
 ## Enable heartbeat monitoring of the Erlang runtime system

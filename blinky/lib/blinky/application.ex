@@ -1,5 +1,5 @@
 defmodule Blinky.Application do
-  # See https://hexdocs.pm/elixir/Application.html
+  # See https://elixir.hexdocs.pm/Application.html
   # for more information on OTP Applications
   @moduledoc false
 
@@ -12,11 +12,11 @@ defmodule Blinky.Application do
     Logger.debug("Blinky: target-specific options for Delux: #{inspect(delux_options)}")
 
     children = [
-      # See https://hexdocs.pm/delux
+      # See https://delux.hexdocs.pm
       {Delux, delux_options ++ [initial: Delux.Effects.blink(:on, 2)]}
     ]
 
-    # See https://hexdocs.pm/elixir/Supervisor.html
+    # See https://elixir.hexdocs.pm/Supervisor.html
     # for other strategies and supported options
     opts = [strategy: :one_for_one, name: Blinky.Supervisor]
     Supervisor.start_link(children, opts)

@@ -20,7 +20,7 @@ access to the device. By default, this example will use the virtual Ethernet
 interface provided by the USB cable, assign an IP address automatically, and
 make it discoverable using mDNS (Bonjour). For more information about how to
 configure the network settings for your environment, including WiFi settings,
-see the [`vintage_net` documentation](https://hexdocs.pm/vintage_net/).
+see the [`vintage_net` documentation](https://vintage-net.hexdocs.pm/).
 
 ## How to Use this Repository
 
@@ -75,11 +75,11 @@ see the [`vintage_net` documentation](https://hexdocs.pm/vintage_net/).
 
 [Phoenix Framework]: http://www.phoenixframework.org/
 [Poncho Projects]: http://embedded-elixir.com/post/2017-05-19-poncho-projects/
-[User Interfaces]: https://hexdocs.pm/nerves/user-interfaces.html
+[User Interfaces]: https://nerves.hexdocs.pm/user-interfaces.html
 
 ## Learn More
 
-* Official docs: https://hexdocs.pm/nerves/getting-started.html
+* Official docs: https://nerves.hexdocs.pm/getting-started.html
 * Official website: https://nerves-project.org/
 * Discussion Slack elixir-lang #nerves ([Invite](https://elixir-slackin.herokuapp.com/))
 * Source: https://github.com/nerves-project/nerves
