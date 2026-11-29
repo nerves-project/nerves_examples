@@ -8,8 +8,6 @@ import Config
 # Enable the Nerves integration with Mix
 Application.start(:nerves_bootstrap)
 
-config :hello_gpio, target: Mix.target()
-
 # Customize non-Elixir parts of the firmware. See
 # https://nerves.hexdocs.pm/advanced-configuration.html for details.
 
