@@ -48,7 +48,7 @@ defmodule Minimal.MixProject do
       {:nerves, "~> 2.0.0-pre.5", runtime: false},
 
       # Dependencies for all targets except :host
-      {:nerves_runtime, "~> 0.13.0", targets: @all_targets},
+      {:nerves_runtime, "~> 0.13.12", targets: @all_targets},
 
       # Dependencies for specific targets
       {:nerves_system_rpi, "~> 2.0", runtime: false, targets: :rpi},

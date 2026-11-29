@@ -54,7 +54,7 @@ defmodule HelloSnmpAgent.MixProject do
       {:elixir_snmp, "~> 0.2.1"},
 
       # Dependencies for all targets except :host
-      {:nerves_runtime, "~> 0.13.0", targets: @all_targets},
+      {:nerves_runtime, "~> 0.13.12", targets: @all_targets},
       {:nerves_pack, "~> 0.7.0", targets: @all_targets},
 
       # Dependencies for specific targets
