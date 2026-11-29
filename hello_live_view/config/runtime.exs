@@ -1,5 +1,10 @@
 import Config
 
+if config_target() != :host do
+  Application.ensure_all_started(:logger_backends)
+  LoggerBackends.add(RingLogger)
+end
+
 # config/runtime.exs is executed for all environments, including
 # during releases. It is executed after compilation and before the
 # system starts, so it is typically used to load production configuration
