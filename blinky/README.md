@@ -3,7 +3,7 @@
 The "Hello World" of the embedded world... blinking an on-board LED
 
 * Boots to Elixir `iex` shell and blinks LEDs forever in background
-* Uses [Delux](https://hexdocs.pm/delux/readme.html) to control the LEDs
+* Uses [Delux](https://delux.hexdocs.pm/readme.html) to control the LEDs
 * Custom per-[target] configuration via `config/#{target}.exs`
 
 [![Raspberry Pi Zero W onboard LED](assets/rpi0-onboard-led.jpg)](https://www.raspberrypi.com/products/raspberry-pi-zero)
@@ -89,9 +89,9 @@ mix firmware.burn
 
 ## Learn More
 
-* Official docs: https://hexdocs.pm/nerves/getting-started.html
+* Official docs: https://nerves.hexdocs.pm/getting-started.html
 * Official website: https://nerves-project.org/
 * Discussion Slack elixir-lang #nerves ([Invite](https://elixir-slackin.herokuapp.com/))
 * Source: https://github.com/nerves-project/nerves
 
-[target]: https://hexdocs.pm/nerves/targets.html
+[target]: https://nerves.hexdocs.pm/targets.html

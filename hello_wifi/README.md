@@ -1,7 +1,7 @@
 # Hello WiFi
 
 This example builds a Nerves firmware image for supported Nerves devices that
-demonstrates using [`VintageNetWizard`](https://hexdocs.pm/vintage_net_wizard)
+demonstrates using [`VintageNetWizard`](https://vintage-net-wizard.hexdocs.pm)
 WiFi configuration utility. The wizard will run on boot and also after a button
 has been held down for 5 seconds.
 

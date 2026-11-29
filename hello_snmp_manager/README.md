@@ -19,7 +19,7 @@ the Erlang SNMP application:
 
 The individual values in these files are documented here:  
 
-[Erlang - Manager Information](http://erlang.org/doc/apps/snmp/snmp_manager_config_files.html#manager_information)
+[Erlang - Manager Information](https://www.erlang.org/doc/apps/snmp/snmp_manager_config_files.html#manager_information)
 
 Typically you will only need to adjust the `agents.conf` file to add your devices as
 polling endpoints. In this example the remote host is assumed to run SNMP version 2c
@@ -49,7 +49,7 @@ Note the use of the relative path for the host environment while an absolute pat
 is specified for the build target.
 
 ## SNMP Resources
-[ERLANG Documentation - SNMP Users Guide](http://erlang.org/doc/apps/snmp/snmp_intro.html)  
+[ERLANG Documentation - SNMP Users Guide](https://www.erlang.org/doc/apps/snmp/snmp_intro.html)  
 [Ernie.io - SNMP in Elixir](https://ernie.io/2014/07/10/snmp-in-elixir/)
 
 ## How to Use the Code in this Repository
@@ -87,7 +87,7 @@ mix firmware.burn
 
 ## Learn More
 
-* Official docs: https://hexdocs.pm/nerves/getting-started.html
+* Official docs: https://nerves.hexdocs.pm/getting-started.html
 * Official website: https://nerves-project.org/
 * Discussion Slack elixir-lang #nerves ([Invite](https://elixir-slackin.herokuapp.com/))
 * Source: https://github.com/nerves-project/nerves

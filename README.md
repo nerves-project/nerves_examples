@@ -10,7 +10,7 @@
 ## Setup
 
 Please see the main [Nerves installation
-docs](https://hexdocs.pm/nerves/installation.html) if you haven't used Nerves
+docs](https://nerves.hexdocs.pm/installation.html) if you haven't used Nerves
 before.
 
 Nerves can work with quite a few Elixir and Erlang versions, but we recommend
@@ -25,7 +25,7 @@ ASDF-VM](https://embedded-elixir.com/post/2017-05-23-using-asdf-vm/)
 
 This repository contains several Nerves example projects as sub-directories.
 Most of these projects should work on all of the [Nerves supported
-targets](https://hexdocs.pm/nerves/supported-targets.html).
+targets](https://nerves.hexdocs.pm/supported-targets.html).
 
 For detailed information on how to build an example, see the `README.md` in each
 application's root directory.

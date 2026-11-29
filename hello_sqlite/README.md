@@ -60,9 +60,9 @@ official and many unofficial Nerves targets work as well.
 
 ## Learn More
 
-- Official docs: https://hexdocs.pm/nerves/getting-started.html
+- Official docs: https://nerves.hexdocs.pm/getting-started.html
 - Official website: https://nerves-project.org/
 - Source: https://github.com/nerves-project/nerves
 
 - `ecto_sqlite3` docs: https://github.com/elixir-sqlite/ecto_sqlite3
-- Ecto Docs: https://hexdocs.pm/ecto/
+- Ecto Docs: https://ecto.hexdocs.pm/

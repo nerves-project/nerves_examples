@@ -2,7 +2,7 @@ defmodule UiWeb.Gettext do
   @moduledoc """
   A module providing Internationalization with a gettext-based API.
 
-  By using [Gettext](https://hexdocs.pm/gettext),
+  By using [Gettext](https://gettext.hexdocs.pm),
   your module gains a set of macros for translations, for example:
 
       use Gettext, backend: UiWeb.Gettext
@@ -18,7 +18,7 @@ defmodule UiWeb.Gettext do
       # Domain-based translation
       dgettext("errors", "Here is the error message to translate")
 
-  See the [Gettext Docs](https://hexdocs.pm/gettext) for detailed usage.
+  See the [Gettext Docs](https://gettext.hexdocs.pm) for detailed usage.
   """
   use Gettext.Backend, otp_app: :ui
 end

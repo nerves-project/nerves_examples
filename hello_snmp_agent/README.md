@@ -56,7 +56,7 @@ config :hello_snmp_agent, HelloSnmpAgent.Agent,
 
 ## SNMP Resources
 
-[ERLANG Documentation - SNMP Users Guide](http://erlang.org/doc/apps/snmp/snmp_intro.html)
+[ERLANG Documentation - SNMP Users Guide](https://www.erlang.org/doc/apps/snmp/snmp_intro.html)
 [elixir-snmp](https://github.com/jeanparpaillon/elixir-snmp)
 
 ## How to use the code in this repository
@@ -173,7 +173,7 @@ end
 
 ## Learn More
 
-* Official docs: https://hexdocs.pm/nerves/getting-started.html
+* Official docs: https://nerves.hexdocs.pm/getting-started.html
 * Official website: https://nerves-project.org/
 * Discussion Slack elixir-lang #nerves ([Invite](https://elixir-slackin.herokuapp.com/))
 * Source: https://github.com/nerves-project/nerves

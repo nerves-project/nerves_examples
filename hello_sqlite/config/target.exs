@@ -17,8 +17,8 @@ config :nerves, :erlinit, update_clock: true
 
 # Configure the device for SSH IEx prompt access and firmware updates
 #
-# * See https://hexdocs.pm/nerves_ssh/readme.html for general SSH configuration
-# * See https://hexdocs.pm/ssh_subsystem_fwup/readme.html for firmware updates
+# * See https://nerves-ssh.hexdocs.pm/readme.html for general SSH configuration
+# * See https://ssh-subsystem-fwup.hexdocs.pm/readme.html for firmware updates
 
 keys =
   [
@@ -40,7 +40,7 @@ config :nerves_ssh,
   authorized_keys: Enum.map(keys, &File.read!/1)
 
 # Check for hard-coded WiFi credentials. See
-# https://hexdocs.pm/vintage_net/cookbook.html#wifi for common configurations.
+# https://vintage-net.hexdocs.pm/cookbook.html#wifi for common configurations.
 # WiFi can also be configured at runtime using `VintageNet.configure` or the
 # `VintageNetWiFi.quick_configure` helpers.
 wlan0_config =
@@ -124,7 +124,7 @@ config :mdns_lite,
 config :hello_sqlite,
   ecto_repos: [HelloSqlite.Repo]
 
-# See https://hexdocs.pm/ecto_sqlite3/Ecto.Adapters.SQLite3.html#module-provided-options
+# See https://ecto-sqlite3.hexdocs.pm/Ecto.Adapters.SQLite3.html#module-provided-options
 # for description of these configuration values
 config :hello_sqlite, HelloSqlite.Repo,
   database: "/data/hello_sqlite.db",

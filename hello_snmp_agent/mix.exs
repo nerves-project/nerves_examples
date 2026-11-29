@@ -80,7 +80,7 @@ defmodule HelloSnmpAgent.MixProject do
     [
       overwrite: true,
       # Erlang distribution is not started automatically.
-      # See https://hexdocs.pm/nerves_pack/readme.html#erlang-distribution
+      # See https://nerves-pack.hexdocs.pm/readme.html#erlang-distribution
       cookie: "#{@app}_cookie",
       include_erts: &Nerves.erts/0,
       steps: [&Nerves.init_release/1, :assemble],
