@@ -17,7 +17,7 @@ defmodule UiWeb.CoreComponents do
   use Phoenix.Component
 
   alias Phoenix.LiveView.JS
-  import UiWeb.Gettext
+  use Gettext, backend: UiWeb.Gettext
 
   @doc """
   Renders a modal.

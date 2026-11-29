@@ -43,7 +43,7 @@ defmodule UiWeb do
         layouts: [html: UiWeb.Layouts]
 
       import Plug.Conn
-      import UiWeb.Gettext
+      use Gettext, backend: UiWeb.Gettext
 
       unquote(verified_routes())
     end
@@ -85,7 +85,7 @@ defmodule UiWeb do
       import Phoenix.HTML
       # Core UI components and translation
       import UiWeb.CoreComponents
-      import UiWeb.Gettext
+      use Gettext, backend: UiWeb.Gettext
 
       # Shortcut for generating JS commands
       alias Phoenix.LiveView.JS

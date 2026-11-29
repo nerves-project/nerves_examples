@@ -43,7 +43,7 @@ defmodule HelloLiveViewWeb do
         layouts: [html: HelloLiveViewWeb.Layouts]
 
       import Plug.Conn
-      import HelloLiveViewWeb.Gettext
+      use Gettext, backend: HelloLiveViewWeb.Gettext
 
       unquote(verified_routes())
     end
@@ -85,7 +85,7 @@ defmodule HelloLiveViewWeb do
       import Phoenix.HTML
       # Core UI components and translation
       import HelloLiveViewWeb.CoreComponents
-      import HelloLiveViewWeb.Gettext
+      use Gettext, backend: HelloLiveViewWeb.Gettext
 
       # Shortcut for generating JS commands
       alias Phoenix.LiveView.JS
