@@ -52,8 +52,6 @@ config :phoenix, :json_library, Jason
 
 Application.start(:nerves_bootstrap)
 
-config :hello_live_view, target: Mix.target()
-
 # Customize non-Elixir parts of the firmware. See
 # https://hexdocs.pm/nerves/advanced-configuration.html for details.
 
