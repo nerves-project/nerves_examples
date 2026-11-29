@@ -5,7 +5,7 @@ defmodule HelloLiveViewWeb.Gettext do
   By using [Gettext](https://hexdocs.pm/gettext),
   your module gains a set of macros for translations, for example:
 
-      import HelloLiveViewWeb.Gettext
+      use Gettext, backend: HelloLiveViewWeb.Gettext
 
       # Simple translation
       gettext("Here is the string to translate")
@@ -20,5 +20,5 @@ defmodule HelloLiveViewWeb.Gettext do
 
   See the [Gettext Docs](https://hexdocs.pm/gettext) for detailed usage.
   """
-  use Gettext, otp_app: :hello_live_view
+  use Gettext.Backend, otp_app: :hello_live_view
 end

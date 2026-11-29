@@ -17,7 +17,7 @@ defmodule HelloLiveViewWeb.CoreComponents do
   use Phoenix.Component
 
   alias Phoenix.LiveView.JS
-  import HelloLiveViewWeb.Gettext
+  use Gettext, backend: HelloLiveViewWeb.Gettext
 
   @doc """
   Renders a modal.
