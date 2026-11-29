@@ -24,8 +24,6 @@ config :hello_scenic, :viewport, %{
 # Enable the Nerves integration with Mix
 Application.start(:nerves_bootstrap)
 
-config :hello_scenic, target: Mix.target()
-
 # Customize non-Elixir parts of the firmware. See
 # https://hexdocs.pm/nerves/advanced-configuration.html for details.
 

@@ -17,7 +17,7 @@ defmodule HelloLiveView.Application do
         HelloLiveViewWeb.Endpoint
         # Start a worker by calling: HelloLiveView.Worker.start_link(arg)
         # {HelloLiveView.Worker, arg}
-      ] ++ children(target())
+      ] ++ target_children()
 
     # See https://hexdocs.pm/elixir/Supervisor.html
     # for other strategies and supported options
@@ -26,24 +26,22 @@ defmodule HelloLiveView.Application do
   end
 
   # List all child processes to be supervised
-  def children(:host) do
-    [
-      # Children that only run on the host
-      # Starts a worker by calling: HelloLiveView.Worker.start_link(arg)
-      # {HelloLiveView.Worker, arg},
-    ]
-  end
-
-  def children(_target) do
-    [
-      # Children for all targets except host
-      # Starts a worker by calling: HelloLiveView.Worker.start_link(arg)
-      # {HelloLiveView.Worker, arg},
-    ]
-  end
-
-  def target() do
-    Application.get_env(:hello_live_view, :target)
+  if Mix.target() == :host do
+    defp target_children() do
+      [
+        # Children that only run on the host
+        # Starts a worker by calling: HelloLiveView.Worker.start_link(arg)
+        # {HelloLiveView.Worker, arg},
+      ]
+    end
+  else
+    defp target_children() do
+      [
+        # Children for all targets except host
+        # Starts a worker by calling: HelloLiveView.Worker.start_link(arg)
+        # {HelloLiveView.Worker, arg},
+      ]
+    end
   end
 
   # Tell Phoenix to update the endpoint configuration

@@ -16,25 +16,23 @@ defmodule HelloSqlite.Application do
         HelloSqlite.Repo,
         {Task, &HelloSqlite.MigrationHelpers.migrate/0},
         HelloSqlite.SchedulerUsagePoller
-      ] ++ children(target())
+      ] ++ target_children()
 
     Supervisor.start_link(children, opts)
   end
 
   # List all child processes to be supervised
-  def children(:host) do
-    [
-      # Children that only run on the host
-    ]
-  end
-
-  def children(_target) do
-    [
-      # Children for all targets except host
-    ]
-  end
-
-  def target() do
-    Application.get_env(:hello_sqlite, :target)
+  if Mix.target() == :host do
+    defp target_children() do
+      [
+        # Children that only run on the host
+      ]
+    end
+  else
+    defp target_children() do
+      [
+        # Children for all targets except host
+      ]
+    end
   end
 end

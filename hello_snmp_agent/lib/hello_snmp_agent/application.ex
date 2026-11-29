@@ -17,29 +17,27 @@ defmodule HelloSnmpAgent.Application do
         # Children for all targets
         # Starts a worker by calling: HelloSnmpAgent.Worker.start_link(arg)
         # {HelloSnmpAgent.Worker, arg},
-      ] ++ children(target())
+      ] ++ target_children()
 
     Supervisor.start_link(children, opts)
   end
 
   # List all child processes to be supervised
-  def children(:host) do
-    [
-      # Children that only run on the host
-      # Starts a worker by calling: HelloSnmpAgent.Worker.start_link(arg)
-      # {HelloSnmpAgent.Worker, arg},
-    ]
-  end
-
-  def children(_target) do
-    [
-      # Children for all targets except host
-      # Starts a worker by calling: HelloSnmpAgent.Worker.start_link(arg)
-      # {HelloSnmpAgent.Worker, arg},
-    ]
-  end
-
-  def target() do
-    Application.get_env(:hello_snmp_agent, :target)
+  if Mix.target() == :host do
+    defp target_children() do
+      [
+        # Children that only run on the host
+        # Starts a worker by calling: HelloSnmpAgent.Worker.start_link(arg)
+        # {HelloSnmpAgent.Worker, arg},
+      ]
+    end
+  else
+    defp target_children() do
+      [
+        # Children for all targets except host
+        # Starts a worker by calling: HelloSnmpAgent.Worker.start_link(arg)
+        # {HelloSnmpAgent.Worker, arg},
+      ]
+    end
   end
 end
