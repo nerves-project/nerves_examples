@@ -46,6 +46,7 @@ defmodule HelloSnmpManager.MixProject do
     [
       # Dependencies for all targets
       {:nerves, "~> 2.0.0-pre.5", runtime: false},
+      {:logger_backends, "~> 1.0"},
       {:ring_logger, "~> 0.11.0"},
       {:toolshed, "~> 0.5"},
 

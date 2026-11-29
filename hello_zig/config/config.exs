@@ -20,11 +20,11 @@ config :nerves, :firmware, rootfs_overlay: "rootfs_overlay"
 
 config :nerves, source_date_epoch: "1591241067"
 
-# Use Ringlogger as the logger backend and remove :console.
+# Disable the default console logger. RingLogger is added in runtime.exs.
 # See https://hexdocs.pm/ring_logger/readme.html for more information on
 # configuring ring_logger.
 
-config :logger, backends: [RingLogger]
+config :logger, :default_handler, false
 
 if Mix.target() == :host do
   import_config "host.exs"
