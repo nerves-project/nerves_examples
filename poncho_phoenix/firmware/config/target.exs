@@ -1,23 +1,26 @@
 import Config
 
+# The ui app's config files are not used on the device. Configure its
+# endpoint completely here.
 config :ui, UiWeb.Endpoint,
   url: [host: "nerves.local"],
-  http: [port: 80],
+  adapter: Bandit.PhoenixAdapter,
+  render_errors: [
+    formats: [html: UiWeb.ErrorHTML, json: UiWeb.ErrorJSON],
+    layout: false
+  ],
+  pubsub_server: Ui.PubSub,
+  live_view: [signing_salt: "AAAABjEyERMkxgDh"],
+  # Accept connections over both IPv4 and IPv6. {0, 0, 0, 0, 0, 0, 0, 0} is the
+  # IPv6 "any" address (::), which on Linux also accepts IPv4 connections.
+  http: [ip: {0, 0, 0, 0, 0, 0, 0, 0}, port: 80],
   cache_static_manifest: "priv/static/cache_manifest.json",
   secret_key_base: "HEY05EB1dFVSu6KykKHuS4rQPQzSHv4F7mGVB/gnDLrIu75wE/ytBXy2TaL3A6RA",
-  live_view: [signing_salt: "AAAABjEyERMkxgDh"],
   check_origin: false,
   # Start the server since we're running in a release instead of through `mix`
   server: true,
-  render_errors: [view: UiWeb.ErrorView, accepts: ~w(html json), layout: false],
-  pubsub_server: Ui.PubSub,
   # Nerves root filesystem is read-only, so disable the code reloader
   code_reloader: false
-
-config :ui, Ui.Repo,
-  database: "/data/poncho_phoenix/poncho_phoenix_ui.db",
-  pool_size: 5,
-  show_sensitive_data_on_connection_error: true
 
 config :nerves, application_sort: [init: [:nerves_runtime, :nerves_pack]]
 
