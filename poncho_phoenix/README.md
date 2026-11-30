@@ -26,30 +26,13 @@ see the [`vintage_net` documentation](https://vintage-net.hexdocs.pm/).
 
 1. Connect your target hardware to your host computer or network as described
    above
-2. Prepare your Phoenix project to build JavaScript and CSS assets:
+2. Change to the `firmware` app directory
 
     ```bash
-    cd ui
-
-    # This needs to be repeated when you change dependencies for the UI.
-    mix deps.get
+    cd firmware
     ```
 
-3. Build your assets and prepare them for deployment to the firmware:
-
-    ```bash
-    # Still in ui directory from the prior step.
-    # This needs to be repeated when you change JS or CSS files.
-    mix assets.deploy
-    ```
-
-4. Change to the `firmware` app directory
-
-    ```bash
-    cd ../firmware
-    ```
-
-5. Specify your target and other environment variables as needed:
+3. Specify your target and other environment variables as needed:
 
     ```bash
     export MIX_TARGET=rpi0
@@ -60,7 +43,8 @@ see the [`vintage_net` documentation](https://vintage-net.hexdocs.pm/).
     #   export NERVES_NETWORK_PSK=your_wifi_password
     ```
 
-6. Get dependencies, build firmware, and burn it to an SD card:
+4. Get dependencies, build firmware, and burn it to an SD card. Building the
+   firmware also builds the `ui` JavaScript and CSS assets.
 
     ```bash
     mix deps.get
@@ -68,10 +52,10 @@ see the [`vintage_net` documentation](https://vintage-net.hexdocs.pm/).
     mix firmware.burn
     ```
 
-7. Insert the SD card into your target board and connect the USB cable or otherwise power it on
-8. Wait for it to finish booting (5-10 seconds)
-9. Open a browser window on your host computer to `http://nerves.local/`
-10. You should see a page showing the device's serial number and uptime
+5. Insert the SD card into your target board and connect the USB cable or otherwise power it on
+6. Wait for it to finish booting (5-10 seconds)
+7. Open a browser window on your host computer to `http://nerves.local/`
+8. You should see a page showing the device's serial number and uptime
 
 [Phoenix Framework]: http://www.phoenixframework.org/
 [Poncho Projects]: http://embedded-elixir.com/post/2017-05-19-poncho-projects/

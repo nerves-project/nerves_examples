@@ -25,7 +25,8 @@ defmodule Firmware.MixProject do
       archives: [nerves_bootstrap: "~> 1.13"],
       start_permanent: Mix.env() == :prod,
       deps: deps(),
-      releases: [{@app, release()}]
+      releases: [{@app, release()}],
+      aliases: [firmware: [&build_ui_assets/1, "firmware"]]
     ]
   end
 
@@ -77,6 +78,22 @@ defmodule Firmware.MixProject do
       {:nerves_system_trellis, "~> 0.4", runtime: false, targets: :trellis},
       {:nerves_system_mangopi_mq_pro, "~> 0.4", runtime: false, targets: :mangopi_mq_pro}
     ]
+  end
+
+  # Build the ui's JavaScript and CSS so that they're included in the firmware.
+  # Assets are built on the host, so run mix in the ui directory with
+  # MIX_TARGET=host.
+  defp build_ui_assets(_args) do
+    Mix.shell().info("Building ui assets")
+
+    case System.cmd("mix", ["do", "deps.get", "+", "assets.deploy"],
+           cd: Path.expand("../ui", __DIR__),
+           env: [{"MIX_TARGET", "host"}],
+           into: IO.stream()
+         ) do
+      {_, 0} -> :ok
+      {_, status} -> Mix.raise("Building ui assets failed (exit status #{status})")
+    end
   end
 
   def release do
