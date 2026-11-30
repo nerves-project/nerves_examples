@@ -29,7 +29,7 @@ install_system_deps: &install_system_deps
     name: Install system dependencies
     command: |
       apt update
-      apt install -y build-essential squashfs-tools openssh-client wget pkg-config git file
+      apt install -y build-essential squashfs-tools openssh-client wget pkg-config git file libmnl-dev
       wget -qO- https://github.com/gleam-lang/gleam/releases/download/v1.18.1/gleam-v1.18.1-x86_64-unknown-linux-musl.tar.gz |
         tar -xz -C /usr/local/bin gleam
 
