@@ -49,7 +49,7 @@ defmodule HelloSqlite.MixProject do
       {:logger_backends, "~> 1.0"},
       {:ring_logger, "~> 0.11.0"},
       {:toolshed, "~> 0.5"},
-      {:ecto_sqlite3, "~> 0.26.0"},
+      {:ecto_sqlite3, "~> 0.27.0"},
       {:table_rex, "~> 2.0.0 or ~> 3.0 or ~> 4.0"},
 
       # Dependencies for all targets except :host
