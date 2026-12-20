@@ -1,0 +1,45 @@
+// SPDX-FileCopyrightText: None
+//
+// SPDX-License-Identifier: CC0-1.0
+
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":disableDependencyDashboard"],
+  "enabledManagers": ["custom.regex"],
+  "automerge": false,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update Elixir, OTP, and OS versions together in published images",
+      "managerFilePatterns": ["/^\\.circleci/config\\.yml$/"],
+      "matchStrings": [
+        "(?<currentValue>(?<elixirMinor>\\d+\\.\\d+)\\.\\d+-erlang-(?<otpMajor>\\d+)(?:\\.\\d+){1,4}-(?<osFamily>(?<osName>alpine|ubuntu)(?:-(?<osCodename>[a-z]+))?)-[\\d.]+)(?:,|\\s|\\])"
+      ],
+      "datasourceTemplate": "custom.hexpm-elixir",
+      // Docker Hub cannot list hexpm/elixir's tags, so ask Bob instead.
+      "registryUrlTemplate": "https://bob.hex.pm/api/docker?repo=hexpm/elixir&elixir_version={{{elixirMinor}}}.&erlang_version={{{otpMajor}}}.&os={{{osName}}}&os_version={{{osCodename}}}&sort=elixir_version,erlang_version,os_version",
+      "depTypeTemplate": "beam-image",
+      "depNameTemplate": "hexpm/elixir ({{{elixirMinor}}}, OTP {{{otpMajor}}}, {{{osFamily}}})",
+      "packageNameTemplate": "hexpm/elixir",
+      // Keep the Elixir minor, OTP major and OS family, then compare the rest.
+      "extractVersionTemplate": "^(?<version>{{{replace '[.]' '[.]' elixirMinor}}}\\.\\d+-erlang-{{{otpMajor}}}(?:\\.\\d+){1,4}-{{{osFamily}}}-[\\d.]+)$",
+      "versioningTemplate": "loose"
+    }
+  ],
+  "customDatasources": {
+    "hexpm-elixir": {
+      "transformTemplates": ["{\"releases\": [tags.{\"version\": tag, \"releaseTimestamp\": built_at}]}"]
+    }
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["custom.regex"],
+      "groupName": "Elixir/OTP images"
+    },
+    {
+      // The OTP major has to match the one the Nerves systems are built with.
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}

@@ -6,25 +6,35 @@ updates:
     directories:
       - "/blinky"
       - "/hello_erlang"
+      - "/hello_gleam"
       - "/hello_gpio"
       - "/hello_lfe"
       - "/hello_live_view"
-      - "/poncho_phoenix"
+      - "/hello_scenic"
       - "/hello_snmp_agent"
       - "/hello_snmp_manager"
       - "/hello_sqlite"
       - "/hello_wifi"
-      - "/hello_zig"
       - "/minimal"
+      - "/poncho_phoenix/firmware"
+      - "/poncho_phoenix/ui"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     groups:
-      systems:
-        patterns:
-          - "nerves_system*"
       deps:
         patterns:
           - "*"
-        exclude-patterns:
-          - "nerves_system*"
+  # CI doesn't build hello_zig, so keep its updates out of the tested group.
+  - package-ecosystem: mix
+    directory: "/hello_zig"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      hello-zig:
+        patterns:
+          - "*"
